@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Tem de ser igual ao nome do projeto no painel da Cloudflare.
+  "name": "aluteconta",
+  "compatibility_date": "2026-12-01",
+  // Só arquivos estáticos: sem "main", não há código rodando no servidor.
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}

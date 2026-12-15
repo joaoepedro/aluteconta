@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# segredos e estado local
+.env*
+.dev.vars
+.wrangler/
+
+# notas internas e capturas do site antigo: ficam só no computador
+/docs/
+
+# testes
+test-results/
+playwright-report/
+
+.DS_Store
+Thumbs.db
+
+# gerado pelo `next dev`
+AGENTS.md

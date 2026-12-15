@@ -1,0 +1,24 @@
+# Cabeçalhos aplicados pela Cloudflare. Limites: 100 regras e 2.000 caracteres por linha.
+# script-src fica só em 'self' porque scripts/pos-build.mjs tira os scripts de dentro do HTML.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Endereço de teste da Cloudflare: fica fora dos buscadores, para não competir com o domínio
+https://:projeto.:conta.workers.dev/*
+  X-Robots-Tag: noindex
+
+# Arquivos com código no nome: mudou o conteúdo, mudou o nome
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Nome fixo: um dia de cache e mais uma semana servindo a cópia enquanto busca a nova
+/imagens/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/videos/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

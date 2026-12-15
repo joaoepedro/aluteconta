@@ -1,0 +1,229 @@
+@import 'tailwindcss';
+
+/* Identidade visual do site */
+@theme {
+  /* As variáveis --fonte-* vêm de src/app/fontes.ts */
+  --font-sans: var(--fonte-bricolage), system-ui, sans-serif;
+  --font-serif: var(--fonte-instrument), Georgia, serif;
+  --font-script: var(--fonte-caveat), cursive;
+
+  --color-papel: #fffaf3;
+  --color-creme: #f6efe5;
+  --color-areia: #ecdfcd;
+  --color-azul: #02388e;
+  --color-azul-claro: #d6e4f6;
+  --color-laranja: #f47001;
+  --color-laranja-texto: #b04a00;
+  --color-noite: #14213a;
+  --color-tinta: #3d4659;
+  /* Café Conexão: fundo mais escuro que a logo e as cores dela */
+  --color-verde: #1e4d3b;
+  --color-verde-escuro: #0e2a20;
+  --color-folha: #a9c9a4;
+  --color-caramelo: #d9a877;
+  --color-amarelo: #f5b942;
+  --color-bege: #f6d9a8;
+  --color-erro: #b42318;
+  --color-zap-botao: #1d7a3c;
+  --color-zap-botao-escuro: #17662f;
+}
+
+/* Só vale com JavaScript ligado: sem ele, nada fica escondido. */
+@custom-variant com-js (@media (scripting: enabled));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-papel font-sans leading-relaxed text-tinta antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-sans font-semibold tracking-tight text-noite;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    @apply rounded-sm outline-3 outline-offset-2 outline-azul;
+  }
+  ::selection {
+    @apply bg-azul-claro text-noite;
+  }
+}
+
+/* Botões */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold no-underline transition duration-200 active:scale-[0.98];
+}
+@utility btn-primario {
+  @apply btn bg-azul text-white shadow-lg shadow-azul/20 hover:-translate-y-0.5 hover:shadow-xl;
+}
+@utility btn-claro {
+  @apply btn bg-white text-noite ring-1 ring-noite/15 hover:ring-noite/40;
+}
+
+/* Blocos que aparecem ao rolar (src/components/ui/Revelador.tsx) */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-revelar] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+  [data-revelar].visivel {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Símbolo do Café Conexão: abre uma folha, depois a outra, e o grão sobe */
+  .simbolo-cafe > * {
+    opacity: 0;
+    transform: scale(0.2);
+    transform-origin: 500px 1150px;
+    transition:
+      opacity 0.5s ease,
+      transform 0.8s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .simbolo-cafe > :nth-child(1) {
+    transition-delay: 0.3s;
+  }
+  .simbolo-cafe > :nth-child(2) {
+    transition-delay: 0.75s;
+  }
+  .simbolo-cafe > :nth-child(3) {
+    transform: translateY(180px);
+    transition-delay: 1.2s;
+  }
+  .visivel > .simbolo-cafe > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Títulos com duas fontes: parte em serifa + parte em Bricolage negrito */
+@utility serifa {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+@utility destaque {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+/* Contorno de foco branco nas áreas escuras, onde o azul não aparece */
+@utility foco-claro {
+  & :focus-visible {
+    outline-color: #fff;
+  }
+}
+
+/* Lacunas da frase do formulário de contato */
+@utility lacuna {
+  @apply max-w-full appearance-none rounded-none border-0 border-b-2 border-laranja bg-transparent px-1 py-0.5 align-baseline font-sans text-[0.68em] font-medium text-noite outline-none placeholder:text-tinta/80 focus:border-azul;
+  /* linha mais grossa ao focar, para não depender só da cor */
+  &:focus {
+    box-shadow: 0 2px 0 var(--color-azul);
+  }
+}
+
+/* Campos do formulário */
+@utility campo {
+  @apply w-full rounded-2xl border border-areia bg-white px-4 py-3 text-base text-noite transition outline-none placeholder:text-tinta/80 focus:border-azul focus:ring-4 focus:ring-azul/20;
+}
+
+/* Lista de assuntos do formulário: nos navegadores que permitem (Chrome e Edge),
+   as opções abrem num cartão no mesmo estilo do formulário. Nos outros, fica a
+   lista padrão do aparelho (no iPhone, a roleta do sistema). */
+@supports (appearance: base-select) {
+  #f-assunto,
+  #f-assunto::picker(select) {
+    appearance: base-select;
+  }
+  #f-assunto {
+    cursor: pointer;
+  }
+  #f-assunto::picker-icon {
+    display: none;
+  }
+  #f-assunto::picker(select) {
+    /* desliza ao abrir e ao fechar; as margens negativas deixam a sombra aparecer */
+    clip-path: inset(-3rem -3rem 100% -3rem);
+    opacity: 0;
+    translate: 0 -0.5rem;
+    transition:
+      clip-path 0.35s ease-in-out,
+      opacity 0.15s ease 0.2s,
+      translate 0.35s ease-in-out,
+      display 0.35s allow-discrete,
+      overlay 0.35s allow-discrete;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 1.25rem;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgb(20 33 58 / 0.06),
+      0 20px 50px rgb(20 33 58 / 0.18);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+  }
+  #f-assunto:open::picker(select) {
+    clip-path: inset(-3rem -3rem -5rem -3rem);
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0s;
+  }
+  @starting-style {
+    #f-assunto:open::picker(select) {
+      clip-path: inset(-3rem -3rem 100% -3rem);
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+  #f-assunto + svg {
+    transition: rotate 0.35s ease-in-out;
+  }
+  #f-assunto:open + svg {
+    rotate: 180deg;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #f-assunto::picker(select),
+    #f-assunto + svg {
+      transition: none;
+    }
+  }
+  #f-assunto option {
+    padding: 0.7rem 1rem;
+    border-radius: 0.75rem;
+    color: var(--color-noite);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+  #f-assunto option::checkmark {
+    display: none;
+  }
+  #f-assunto option:hover,
+  #f-assunto option:focus-visible {
+    background: var(--color-creme);
+    outline: none;
+  }
+  #f-assunto option:checked {
+    background: var(--color-azul-claro);
+    color: var(--color-azul);
+    font-weight: 600;
+  }
+}

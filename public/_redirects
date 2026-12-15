@@ -1,0 +1,19 @@
+# Endereços dos sites anteriores, com e sem barra no fim
+/sobre /#sobre 301
+/sobre/ /#sobre 301
+/sobre-a-lu /#sobre 301
+/sobre-a-lu/ /#sobre 301
+/entrevistas /#servicos 301
+/entrevistas/ /#servicos 301
+/eventos /#servicos 301
+/eventos/ /#servicos 301
+/eventos/agenda /#servicos 301
+/eventos/agenda/ /#servicos 301
+/para-marcas /#servicos 301
+/para-marcas/ /#servicos 301
+/cafe-conexao /#cafe-conexao 301
+/cafe-conexao/ /#cafe-conexao 301
+/contato /#contato 301
+/contato/ /#contato 301
+/portal / 301
+/portal/ / 301

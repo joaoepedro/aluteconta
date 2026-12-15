@@ -1,0 +1,73 @@
+{
+  "01-a-lu-com-o-microfone-da-a-lu-te-conta": {
+    "largura": 682,
+    "altura": 853,
+    "larguras": [
+      400,
+      640,
+      682
+    ]
+  },
+  "entrevistas-capa": {
+    "largura": 960,
+    "altura": 720,
+    "larguras": [
+      480,
+      768,
+      960
+    ]
+  },
+  "eventos-capa": {
+    "largura": 960,
+    "altura": 720,
+    "larguras": [
+      480,
+      768,
+      960
+    ]
+  },
+  "hero-capa-celular": {
+    "largura": 720,
+    "altura": 1440,
+    "larguras": [
+      480,
+      720
+    ]
+  },
+  "hero-capa": {
+    "largura": 1568,
+    "altura": 864,
+    "larguras": [
+      1024,
+      1568
+    ]
+  },
+  "logo-cafe-conexao": {
+    "largura": 500,
+    "altura": 500,
+    "larguras": [
+      320,
+      500
+    ]
+  },
+  "logo": {
+    "largura": 500,
+    "altura": 500,
+    "larguras": [
+      40,
+      80,
+      120,
+      160
+    ]
+  },
+  "lu-corpo-inteiro": {
+    "largura": 702,
+    "altura": 2043,
+    "larguras": [
+      260,
+      400,
+      520,
+      702
+    ]
+  }
+}
