@@ -47,6 +47,23 @@ test('teclado: pular para o conteúdo e fechar o menu com Esc', async ({ page })
 });
 
 test.describe('vídeos', () => {
+  test('são baixados inteiros antes de tocar, por causa do Safari', async ({ page }) => {
+    await page.goto('/');
+    const video = page.locator('#inicio video');
+    await expect(video).toHaveAttribute('src', /^blob:/);
+    await expect
+      .poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime))
+      .toBeGreaterThan(0);
+  });
+
+  test('enquanto o vídeo não chega, fica a capa', async ({ page }) => {
+    await page.route('**/*.mp4', () => {}); // a rede nunca responde
+    await page.goto('/');
+    await page.waitForTimeout(1000);
+    await expect(page.locator('#inicio video')).not.toHaveAttribute('src');
+    await expect(page.locator('#inicio video')).toHaveCSS('opacity', '0');
+  });
+
   const tocando = () =>
     [...document.querySelectorAll('video')].filter((v) => v.currentSrc && !v.paused).length;
 
