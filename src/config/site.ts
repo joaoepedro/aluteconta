@@ -13,10 +13,15 @@ export const site = {
   local: { cidade: 'Franca', estado: 'SP', pais: 'BR' },
 
   seo: {
-    titulo: 'Lú Moraes | A Lú Te Conta! — Comunicadora em Franca',
+    titulo: 'A Lú Te Conta! | Luciene Moraes, comunicadora em Franca',
     descricao:
-      'Luciene Moraes, a Lú: comunicadora e apresentadora em Franca/SP. Entrevistas, cobertura de eventos, divulgação em telão digital e o projeto Café Conexão.',
-    imagem: { src: '/og/padrao.jpg', largura: 1200, altura: 630, alt: 'Logo do A Lú Te Conta!' },
+      'Entrevistas, cobertura de eventos, telão digital e Café Conexão. Conheça o trabalho da Lú e peça uma proposta pelo WhatsApp.',
+    imagem: {
+      src: '/og/padrao.jpg',
+      largura: 1200,
+      altura: 630,
+      alt: 'A Lú sorrindo com o microfone do A Lú Te Conta!',
+    },
   },
 
   contato: {
